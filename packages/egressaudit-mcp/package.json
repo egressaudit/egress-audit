@@ -1,0 +1,37 @@
+{
+  "name": "@egressaudit/mcp",
+  "version": "0.4.0",
+  "mcpName": "io.github.egressaudit/mcp",
+  "description": "Zero-dependency MCP stdio bridge for EgressAudit residential proxy bandwidth cost estimation, EU-Central telemetry benchmarks, and No-KYC KVM VPS sizing.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://egressaudit.dev/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/egressaudit/egress-audit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "proxy",
+    "web-scraping",
+    "bandwidth-calculator",
+    "vps",
+    "benchmark"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "egressaudit-mcp": "./bin/cli.mjs"
+  }
+}
