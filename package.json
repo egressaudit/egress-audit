@@ -1,0 +1,41 @@
+{
+  "name": "@egressaudit/mcp",
+  "version": "0.4.0",
+  "mcpName": "io.github.egressaudit/mcp",
+  "description": "Zero-dependency MCP server for EgressAudit residential proxy bandwidth cost estimation (GB_1000), daily 7-region route telemetry benchmarks, head-to-head duels, and European KVM NVMe VPS sizing.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://egressaudit.dev/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/egressaudit/egress-audit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "proxy",
+    "residential-proxies",
+    "web-scraping",
+    "bandwidth-calculator",
+    "vps",
+    "benchmark",
+    "telemetry"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "server.json",
+    "glama.json",
+    "smithery.yaml",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "egressaudit-mcp": "./bin/cli.mjs"
+  }
+}

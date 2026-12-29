@@ -1,25 +1,20 @@
-# EgressAudit — Open Telemetry Dataset & MCP Server
+# EgressAudit MCP Server (`@egressaudit/mcp`) & Open Telemetry Dataset
 
-[![DataImpulse Audit](https://egressaudit.dev/badges/dataimpulse.svg)](https://egressaudit.dev/providers/dataimpulse)
-[![CyberYozh Audit](https://egressaudit.dev/badges/cyberyozh.svg)](https://egressaudit.dev/providers/cyberyozh)
-[![VDSina KVM Audit](https://egressaudit.dev/badges/vdsina.svg)](https://egressaudit.dev/providers/vdsina)
+[![egressaudit/egress-audit MCP server](https://glama.ai/mcp/servers/egressaudit/egress-audit/badges/score.svg)](https://glama.ai/mcp/servers/egressaudit/egress-audit)
 
-Public companion repository for **[EgressAudit](https://egressaudit.dev)** — an independent residential proxy bandwidth loss calculator, daily `00:00 UTC` 7-region `curl_cffi` (Chrome 131 TLS) telemetry lab, and self-hosted KVM NVMe VPS sizing workbench.
+Official **Model Context Protocol (MCP)** server and open `CC BY 4.0` benchmark dataset for **[EgressAudit](https://egressaudit.dev)** — independent residential proxy bandwidth cost estimation (`GB_1000` after TLS handshake overhead, session warmup, and WAF/JS-challenge retries), daily `00:00 UTC` 7-region route telemetry (`curl_cffi` Chrome 131 TLS), and self-hosted European KVM NVMe VPS sizing.
 
-- **Interactive Calculator & 7-Region Route Radar:** https://egressaudit.dev
-- **Methodology & Byte-Level `GB_1000` Math:** https://egressaudit.dev/methodology
-- **EU-Central & Multi-Region Benchmarks:** https://egressaudit.dev/benchmarks/residential-eu-central
-- **Head-to-Head Provider Comparisons:** https://egressaudit.dev/compare
-- **Self-Hosted KVM VPS Sizing (n8n, Playwright, Scrapy, VLESS):** https://egressaudit.dev/vps-sizing
-- **LLM Full Telemetry Snapshot:** https://egressaudit.dev/llms-full.txt
+- **Interactive Calculator & Live Radar:** https://egressaudit.dev
+- **MCP Endpoint & Integration Guide:** https://egressaudit.dev/mcp
+- **Methodology & Byte Physics (`GB_1000`):** https://egressaudit.dev/methodology
+- **Open Telemetry Dataset (`CC BY 4.0` JSON):** https://egressaudit.dev/datasets/benchmarks.json
 
 ---
 
-## 1. Remote HTTP & Stdio MCP Server (`@egressaudit/mcp`)
+## Quick Start (Zero API Key Required)
 
-Connect AI coding agents (**Cursor**, **Claude Code**, **Antigravity**, **Windsurf**) directly to live EgressAudit pricing and telemetry without API keys.
-
-### Option A — Zero-Install Remote HTTP MCP (Recommended)
+### Option A — Zero-Install Remote Streamable HTTP (Recommended)
+Connect Claude Desktop, Cursor, Windsurf, VS Code Copilot, Cline, or any Streamable-HTTP MCP client directly:
 
 ```json
 {
@@ -31,32 +26,51 @@ Connect AI coding agents (**Cursor**, **Claude Code**, **Antigravity**, **Windsu
 }
 ```
 
-### Option B — Local Stdio Bridge (`packages/egressaudit-mcp`)
+### Option B — Local `npx` Stdio Bridge (No API Key, Zero Dependencies)
+Runs locally over `stdio` (Node.js 18+) using zero npm dependencies:
 
-Zero-dependency Node 18+ stdio bridge in [`packages/egressaudit-mcp`](./packages/egressaudit-mcp):
-
-```bash
-node packages/egressaudit-mcp/bin/cli.mjs --version
+```json
+{
+  "mcpServers": {
+    "egressaudit": {
+      "command": "npx",
+      "args": ["-y", "github:egressaudit/egress-audit"]
+    }
+  }
+}
 ```
 
-### Available MCP Tools
-1. `calculate_proxy_cost` — estimates real monthly spend, `$/1k` clean pages, billable GB after WAF retries/TLS warmup, and minimum package checkout floors across 10 residential pools.
-2. `get_live_pool_health` — returns Clean HTTP 200%, Soft-Captcha%, Unique Exit IP ratio, and median/p95 TTFB.
-3. `recommend_selfhosted_vps` — sizes KVM NVMe VPS plans for `n8n`, `Playwright`, `Scrapy`, `Crawl4AI`, `Qdrant`, and `AmneziaWG / VLESS` with Crypto & Scraping-ToS filters.
-4. `compare_providers` — head-to-head `5–500 GB` cost curve, KYC requirements, and expiry policy comparison between any two providers.
+### Option C — Docker (`stdio`)
+```bash
+docker build -t egressaudit-mcp .
+docker run -i --rm egressaudit-mcp
+```
 
 ---
 
-## 2. Open Telemetry Dataset (`CC BY 4.0`)
+## Available MCP Tools (4 Read-Only Tools)
 
-- **Snapshot in this repo:** [`datasets/benchmarks.json`](./datasets/benchmarks.json)
-- **Live daily `00:00 UTC` feed:** `https://egressaudit.dev/datasets/benchmarks.json`
+| Tool | Description |
+| :--- | :--- |
+| `calculate_proxy_cost` | Compute byte-level residential proxy egress (`GB_1000`), `$/1k` clean pages, and monthly checkout floor across 15 scraping target profiles (Amazon, Google SERP, Shopify, Walmart, Wildberries, Ozon, Avito, Zillow, Booking, etc.) or custom payload KB, routed across **7 server origins** (`eu-central`, `us-east-1`, `us-west-2`, `ru-central1`, `ap-northeast-1`, `ap-south-1`, `sa-east-1`) and **9 exit countries**. |
+| `get_live_pool_health` | Query daily `00:00 UTC` Clean HTTP 200%, Soft-Captcha%, Unique IP ratio, Gateway TCP handshake ms, and median/p95 TTFB across residential proxy pools and European KVM VPS Looking Glass endpoints. |
+| `recommend_selfhosted_vps` | Match self-hosted stacks (`n8n-postgres-stack`, `playwright-10-headless`, `scrapy-redis-cluster`, `amnezia-wireguard-node`, `vless-xray-reality-node`, `crawl4ai-firecrawl-selfhosted`, `n8n-qdrant-ai-stack`) to European KVM NVMe VPS plans with crypto/No-ID filters and `1x / 2x / 4x` headroom scaling. |
+| `compare_providers` | Head-to-head comparison of two residential proxy pools (with `5 GB – 500 GB` cost crossover curves) or two KVM VPS providers across `2 / 4 / 8 / 16 GB` RAM tiers. |
 
-Scoring is 100% technical (`30%` median TTFB, `15%` p95 tail latency, `30%` clean HTTP 200 rate, `25%` monthly budget efficiency; `<85%` clean 200 or excessive latency fails the Quality Gate). Commercial affiliate relationships never alter scores or rankings — see [Editorial Independence](https://egressaudit.dev/about).
+### Available MCP Resources
+- `egressaudit://datasets/benchmarks.json` — Latest EU-Central residential proxy & KVM VPS telemetry snapshot (`CC BY 4.0`).
+- `egressaudit://methodology` — Exact `GB_1000` byte-level formula, `0–100` technical score weights (`45%` TTFB, `30%` Clean 200%, `25%` monthly budget, `0%` affiliate bias), and adaptive Quality Gate thresholds.
+
+---
+
+## Try Online on Glama
+
+You can inspect `@egressaudit/mcp` on **[Glama MCP Directory](https://glama.ai/mcp/servers/egressaudit/egress-audit)** before installing:
+- Browse all 4 tools, input schemas, and check the server's quality score at https://glama.ai/mcp/servers/egressaudit/egress-audit
+- Test tool calls interactively in your browser using the [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
 ## License
-
-- **MCP Client Code (`packages/egressaudit-mcp`):** [MIT License](./LICENSE)
-- **Telemetry Dataset (`datasets/benchmarks.json`):** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) — attribute **EgressAudit (`https://egressaudit.dev`)**.
+- **MCP Server Code (`bin/`, `packages/egressaudit-mcp/`):** MIT License
+- **Benchmark Dataset (`datasets/benchmarks.json`):** Creative Commons Attribution 4.0 International (`CC BY 4.0`) — attribute `https://egressaudit.dev`.

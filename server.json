@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.egressaudit/mcp",
+  "description": "Byte-level residential proxy bandwidth cost calculator (GB_1000), daily 7-region route telemetry benchmarks, head-to-head provider duels, and European KVM NVMe VPS sizing.",
+  "version": "0.4.0",
+  "repository": {
+    "url": "https://github.com/egressaudit/egress-audit",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://egressaudit.dev/mcp/http"
+    }
+  ]
+}
